@@ -7,7 +7,7 @@ flex_tgt = custom_target(
 
 bison_tgt = custom_target(
   input: 'parser.yy',
-  output: ['parser.cc', 'parser.hh'],
+  output: ['parser.cc', 'parser.hh', 'location.hh'],
   command: [bison, '-d', '-v', '@INPUT@', '--output=@OUTPUT0@', '--defines=@OUTPUT1@',],
 )
 
@@ -15,6 +15,7 @@ parser_headers = [
   'Driver.hh',
   flex_tgt[1],
   bison_tgt[1],
+  bison_tgt[2],
 ]
 
 parser_sources = [
